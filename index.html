@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>crud assignment</title>
+    <link rel="shortcut icon" href="./images/icon.png" type="image/x-icon">
+    <link rel="stylesheet" href="/css/all.min.css">
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+    <h1 class="text-center my-4 mb-4 text-color text-capitalize">products managemnt system</h1>
+    <div class="container">
+        <div class="row">
+            <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="productName" oninput="productValidation(this)"
+                    placeholder="name">
+                <div class="alert mt-2 alert-danger d-none" role="alert">
+                    Should have a capital letter and at least 2 characters with no numbers
+                </div>
+                <label for="productName">product name</label>
+            </div>
+            <div class="form-floating mb-3">
+                <input type="number" class="form-control" id="productPrice" oninput="productValidation(this)"
+                    placeholder="1234">
+                <div class="alert mt-2 alert-danger d-none" role="alert">
+                    The price can't be lower than 10 or more than 10000
+                </div>
+                <label for="productPrice">product price</label>
+            </div>
+            <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="productCategory" oninput="productValidation(this)"
+                    placeholder="name">
+                <div class="alert mt-2 alert-danger d-none" role="alert">
+                    Should only be one of the following tv , mobile , screen or laptop
+                </div>
+                <label for="productCategory">product category</label>
+            </div>
+            <div class="form-floating mb-3">
+                <textarea class="form-control" placeholder="Discriptions" oninput="productValidation(this)"
+                    id="productDescription"></textarea>
+                <div class="alert mt-2 alert-danger d-none" role="alert">
+                    Product description must be in English only and up to 10 words
+                </div>
+                <label for="productDescription">Description</label>
+            </div>
+            <div class="form-floating mb-3">
+                <input type="file" accept="image/*" class="form-control" oninput="productValidation(this)"
+                    id="productImage" placeholder="name">
+                <div class="alert mt-2 alert-danger d-none" role="alert">
+                    The photo shold be png or jpg
+                </div>
+                <label for="productImage">product Image</label>
+            </div>
+        </div>
+        <button id="addBtn" class="btn btn-primary mt-2 d-block ms-auto" disabled onclick="addProduct()"> Add</button>
+        <button id="updateBtn" class="btn btn-success mt-2 d-none ms-auto" disabled onclick="updateProduct()">
+            Update</button>
+    </div>
+    <div class="container">
+        <div class="form-floating my-3">
+            <input type="search" oninput="productSearch(this.value)" class="form-control" id="productSearch"
+                placeholder="name">
+            <label for="productSearch">Search product Name...</label>
+        </div>
+        <table class="table text-center">
+            <thead>
+                <tr>
+                    <th scope="col">product</th>
+                    <th scope="col">image</th>
+                    <th scope="col">name</th>
+                    <th scope="col">price</th>
+                    <th scope="col">category</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="productList">
+
+            </tbody>
+        </table>
+    </div>
+
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/index.js"></script>
+</body>
+
+</html>
